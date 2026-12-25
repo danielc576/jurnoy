@@ -1,0 +1,50 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://jurnoy.com/' }}
+          GTM_ID: ${{ vars.GTM_ID || 'GTM-5ZWJDP77' }}
+          FORM_ACCESS_KEY: ${{ secrets.FORM_ACCESS_KEY }}
+        run: |
+          if [ -z "$FORM_ACCESS_KEY" ]; then echo "::warning::FORM_ACCESS_KEY secret is not set: the early-access form will send nothing."; fi
+          node checker/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: checker/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,85 @@
+{
+  "id": "example-call-2b91c4",
+  "orgId": "org-example",
+  "type": "outboundPhoneCall",
+  "status": "ended",
+  "startedAt": "2026-12-22T18:05:00.000Z",
+  "endedAt": "2026-12-22T18:05:38.000Z",
+  "customer": {
+    "number": "+15035550142",
+    "name": "Maria"
+  },
+  "phoneNumber": {
+    "number": "+15035550100"
+  },
+  "artifact": {
+    "messages": [
+      {
+        "role": "user",
+        "message": "Hello?",
+        "time": 1797962700500,
+        "endTime": 1797962701100,
+        "secondsFromStart": 0.5,
+        "duration": 600.0000000000001
+      },
+      {
+        "role": "bot",
+        "message": "Hi Maria, this is Alex, an AI assistant calling on a recorded line from Maple & Pine Dental. If you'd rather not get these calls, just say stop. I'm calling about the cleaning you asked us to book.",
+        "time": 1797962701600,
+        "endTime": 1797962712400,
+        "secondsFromStart": 1.6,
+        "duration": 10800
+      },
+      {
+        "role": "user",
+        "message": "Oh right. Are you a robot?",
+        "time": 1797962713000,
+        "endTime": 1797962714600,
+        "secondsFromStart": 13,
+        "duration": 1599.9999999999995
+      },
+      {
+        "role": "bot",
+        "message": "Yes, I'm an AI assistant. I can book your cleaning, or have someone from our team call you back.",
+        "time": 1797962715100,
+        "endTime": 1797962720200,
+        "secondsFromStart": 15.1,
+        "duration": 5100
+      },
+      {
+        "role": "user",
+        "message": "That's fine. Do you have Thursday morning?",
+        "time": 1797962721000,
+        "endTime": 1797962723400,
+        "secondsFromStart": 21,
+        "duration": 2399.9999999999986
+      },
+      {
+        "role": "bot",
+        "message": "Thursday at 10 AM is open. Shall I book it?",
+        "time": 1797962724000,
+        "endTime": 1797962726800,
+        "secondsFromStart": 24,
+        "duration": 2800.000000000001
+      },
+      {
+        "role": "user",
+        "message": "Yes please.",
+        "time": 1797962727500,
+        "endTime": 1797962728300,
+        "secondsFromStart": 27.5,
+        "duration": 800.0000000000007
+      },
+      {
+        "role": "bot",
+        "message": "You're booked for Thursday at 10 AM. If anything changes, call us at (503) 555-0199. Have a great day!",
+        "time": 1797962729000,
+        "endTime": 1797962736500,
+        "secondsFromStart": 29,
+        "duration": 7500
+      }
+    ],
+    "transcript": "User: Hello?\nAI: Hi Maria, this is Alex, an AI assistant calling on a recorded line from Maple & Pine Dental. If you'd rather not get these calls, just say stop. I'm calling about the cleaning you asked us to book.\nUser: Oh right. Are you a robot?\nAI: Yes, I'm an AI assistant. I can book your cleaning, or have someone from our team call you back.\nUser: That's fine. Do you have Thursday morning?\nAI: Thursday at 10 AM is open. Shall I book it?\nUser: Yes please.\nAI: You're booked for Thursday at 10 AM. If anything changes, call us at (503) 555-0199. Have a great day!"
+  },
+  "_note": "Fictional example call made for the free checker. Maple & Pine Dental, Alex and Maria are not real."
+}

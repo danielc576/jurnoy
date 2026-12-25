@@ -1,0 +1,10 @@
+# The full CSP is in each page's <meta> tag (pages differ: only early-access.html may reach the form service).
+# Hosts combine matching header rules, so a second full CSP here would block the form. This one only adds framing.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin

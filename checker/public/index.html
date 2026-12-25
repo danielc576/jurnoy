@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; base-uri 'none'; form-action 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types jurnoy-gtm goog#html">
+  <meta name="referrer" content="no-referrer">
+  <title>Free AI Call Check: check AI agent calls against US calling rules | Jurnoy</title>
+  <meta name="description" content="Open a call transcript from Vapi, Retell or GoHighLevel. See what your AI agent should fix under key US calling rules, copy the fixes and download a one-page PDF report. Free, and the file never leaves your browser.">
+  <meta name="theme-color" content="#0f1e38">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jurnoy">
+  <meta property="og:title" content="Free AI Call Check: what your AI agent should fix">
+  <meta property="og:description" content="Open an AI agent’s call transcript. Get the fixes and a one-page PDF report in seconds. Free, nothing uploaded.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jurnoy: a call check report with 7 problems to fix and the exact fix for the agent">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32"><span><strong>Jurnoy</strong><small>Evidence for every AI call</small></span></a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-cta" href="early-access.html?from=header">Get early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="error" class="error" role="alert" tabindex="-1" hidden></div>
+
+    <section id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Free AI Call Check</p>
+          <h1>Check your AI agent’s calls against key US calling rules.</h1>
+          <p class="lead">Open a transcript from Vapi, Retell or GoHighLevel. See what to fix in seconds.</p>
+
+          <div class="upload-card" id="check">
+            <label id="drop" class="drop" for="file">
+              <span class="drop-icon" aria-hidden="true"></span>
+              <span class="drop-main">Choose a call transcript</span>
+              <span class="drop-sub">or drag it here · .json or .txt</span>
+              <input id="file" type="file" accept=".json,.txt,.log,.csv,application/json,text/plain">
+            </label>
+            <div class="alt">
+              <button id="paste-toggle" type="button" class="linkish">Paste text instead</button>
+            </div>
+            <div id="paste-box" class="paste-area" hidden>
+              <label for="paste" class="field"><span>One line per speaker: “Agent: …”, “Customer: …”</span></label>
+              <textarea id="paste" rows="7" spellcheck="false" placeholder="Agent: Hi, this is Emily, an AI assistant calling from…&#10;Customer: Hello?"></textarea>
+              <button id="paste-go" type="button" class="primary">Check this transcript</button>
+            </div>
+            <div class="examples">
+              <p>No file handy? Try a fictional call:</p>
+              <div class="chips">
+                <button type="button" class="chip" data-example="example-problems.json"><span class="dot bad" aria-hidden="true"></span>Solar sales call</button>
+                <button type="button" class="chip" data-example="example-insurance-day.json"><span class="dot bad" aria-hidden="true"></span>Insurance agency, 6 calls</button>
+                <button type="button" class="chip" data-example="example-clean.json"><span class="dot good" aria-hidden="true"></span>Dental reminder</button>
+                <button type="button" class="chip" data-example="example-roofing-ghl.json"><span class="dot good" aria-hidden="true"></span>Roofing follow-up</button>
+              </div>
+            </div>
+          </div>
+          <ul class="trust">
+            <li><span class="ok" aria-hidden="true"></span>Nothing is uploaded</li>
+            <li><span class="ok" aria-hidden="true"></span>No sign-up</li>
+            <li><span class="ok" aria-hidden="true"></span>Free</li>
+          </ul>
+        </div>
+
+        <figure class="preview" aria-label="Example report on a fictional call">
+          <div class="pv-card">
+            <div class="pv-head"><span class="pv-logo" aria-hidden="true"></span><span>AI call check report</span><span class="pv-tag">Example</span></div>
+            <div class="pv-score">
+              <span class="pv-ring" aria-hidden="true"><b>1</b>/8</span>
+              <span><strong>7 problems to fix</strong><small>Oakhaven Solar · Retell AI</small></span>
+            </div>
+            <ul class="pv-rows">
+              <li class="x"><strong>AI disclosure</strong><span>Not said at the start of the call</span></li>
+              <li class="x"><strong>Stop request</strong><span>Kept selling after “take me off your list”</span></li>
+              <li class="x"><strong>Calling time</strong><span>Called after 8 PM in Massachusetts</span></li>
+              <li class="v"><strong>Business name</strong><span>“…Emily from Oakhaven Solar.”</span></li>
+            </ul>
+            <div class="pv-fix">
+              <span class="pv-fix-h">Fix 1 · Opening line</span>
+              <code>“Hi, this is [agent name], an AI assistant calling on a recorded line from Oakhaven Solar…”</code>
+              <span class="pv-copy" aria-hidden="true">Copy</span>
+            </div>
+          </div>
+          <div class="pv-badge" aria-hidden="true"><span class="pi pi-pdf"></span><span><strong>PDF report</strong><small>One page, dated</small></span></div>
+          <figcaption>Example report on a fictional call</figcaption>
+        </figure>
+      </div>
+
+      <div class="works">
+        <span>Reads transcripts from</span>
+        <ul><li>Vapi</li><li>Retell</li><li>GoHighLevel</li><li>Plain text</li></ul>
+      </div>
+
+      <section id="how" class="band white" aria-labelledby="how-h">
+        <p class="kicker">How it works</p>
+        <h2 id="how-h">From transcript to fixed agent in three steps</h2>
+        <ol class="steps">
+          <li><span class="sn" aria-hidden="true">1</span><strong>Open a transcript</strong><span>Choose a file from your platform or paste the text. It stays on your computer.</span></li>
+          <li><span class="sn" aria-hidden="true">2</span><strong>See what broke</strong><span>Each problem shows the words from the call and the rule behind it.</span></li>
+          <li><span class="sn" aria-hidden="true">3</span><strong>Fix the agent</strong><span>Copy the exact lines into your agent. Download a one-page PDF report.</span></li>
+        </ol>
+      </section>
+
+      <section class="band soft" aria-labelledby="areas-h">
+        <p class="kicker">Coverage</p>
+        <h2 id="areas-h">What the check covers</h2>
+        <div class="tiles">
+          <div class="tile"><span class="ti ti-say" aria-hidden="true"></span><strong>Disclosures</strong><span>What the agent must say when the call starts</span></div>
+          <div class="tile"><span class="ti ti-stop" aria-hidden="true"></span><strong>Stop requests</strong><span>What happens when someone says stop</span></div>
+          <div class="tile"><span class="ti ti-clock" aria-hidden="true"></span><strong>Calling times</strong><span>Federal and state hours and limits</span></div>
+          <div class="tile"><span class="ti ti-true" aria-hidden="true"></span><strong>Honest answers</strong><span>How the agent answers direct questions</span></div>
+        </div>
+        <p class="tiny center">Every finding names the rule behind it. <a href="how-it-works.html">See the rules</a></p>
+      </section>
+
+      <section id="evidence" class="evidence" aria-labelledby="ev-h">
+        <div class="ev-text">
+          <p class="eyebrow light">Jurnoy · early access</p>
+          <h2 id="ev-h">When a customer disputes a call, answer with evidence.</h2>
+          <p>Jurnoy, now taking early-access requests, will connect to your calling platform and seal every call the moment it ends: what the AI said, when, and whether a stop request was honored.</p>
+          <ul class="ev-points">
+            <li>Every call, no files</li>
+            <li>Signed, tamper-evident records</li>
+            <li>Same-day alerts when a check fails</li>
+          </ul>
+          <a class="primary light" href="early-access.html?from=evidence">Get early access</a>
+        </div>
+        <figure class="ev-video">
+          <video controls preload="none" poster="media/explainer.jpg" width="1280" height="720" playsinline>
+            <source src="media/explainer.mp4" type="video/mp4">
+          </video>
+          <figcaption>78 seconds · a fictional example of how Jurnoy will work</figcaption>
+        </figure>
+      </section>
+
+      <section id="pricing" class="band tint" aria-labelledby="price-h">
+        <p class="kicker">Pricing</p>
+        <h2 id="price-h">Start free. Add signed records when you’re ready.</h2>
+        <div class="plans four">
+          <div class="plan">
+            <h3>Free check</h3>
+            <p class="price"><b>$0</b></p>
+            <p class="plan-sub">Today, no sign-up</p>
+            <ul class="plan-list">
+              <li>Check any transcript, as often as you like</li>
+              <li>Copy-paste fixes for your agent</li>
+              <li>One-page PDF report</li>
+              <li>Runs in your browser</li>
+            </ul>
+            <a class="secondary plan-cta" href="#check">Check a call</a>
+          </div>
+          <div class="plan">
+            <p class="plan-tag">Early access</p>
+            <h3>Business</h3>
+            <p class="price"><b>$79</b><span>/month</span></p>
+            <p class="plan-sub">Founding price for early-access customers, locked for 12 months. Then $99.</p>
+            <ul class="plan-list">
+              <li>One business, its own AI agent</li>
+              <li>Up to 2,500 calls a month</li>
+              <li>Connects to Vapi or Retell</li>
+              <li>Every call checked and signed when it ends</li>
+              <li>Same-day alerts when a check fails</li>
+              <li>Records kept 5 years by default</li>
+            </ul>
+            <a class="secondary plan-cta" href="early-access.html?from=pricing">Get early access</a>
+          </div>
+          <div class="plan featured">
+            <p class="plan-tag">Early access</p>
+            <h3>Agency</h3>
+            <p class="price"><b>$199</b><span>/month</span></p>
+            <p class="plan-sub">Founding price for early-access customers, locked for 12 months. Then $299.</p>
+            <ul class="plan-list">
+              <li>Up to 10 client accounts</li>
+              <li>Up to 10,000 calls a month</li>
+              <li>Everything in Business</li>
+              <li>Monthly report for each client, with your logo</li>
+              <li>Alerts sent to you and your client</li>
+            </ul>
+            <a class="primary plan-cta" href="early-access.html?from=pricing">Get early access</a>
+          </div>
+          <div class="plan">
+            <h3>Enterprise</h3>
+            <p class="price"><b>Custom</b></p>
+            <p class="plan-sub">More calls or your own setup</p>
+            <ul class="plan-list">
+              <li>More than 10,000 calls a month</li>
+              <li>Data processing agreement</li>
+              <li>Security review</li>
+              <li>Your own retention period</li>
+            </ul>
+            <a class="secondary plan-cta" href="early-access.html?from=pricing">Talk to us</a>
+          </div>
+        </div>
+        <p class="tiny center plans-note">Paid plans aren’t available yet; we’re taking early-access requests. Prices are planned prices, and nothing is charged through this site.</p>
+      </section>
+
+      <section id="faq" class="band faq-band" aria-labelledby="faq-h">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-h">Questions</h2>
+        <div class="faqs">
+          <details class="faq">
+            <summary>Is my transcript uploaded anywhere?</summary>
+            <p>No. The check runs in your browser and your file never leaves your computer. Before the page reads your file, it locks itself to this site, so the browser blocks every connection to anywhere else until you leave or reload. Apart from that, the site sends only the early-access form, if you fill it in, and usage data to Google Analytics, such as pages opened and a few clicks. We never send your file, its name, its words or its phone numbers.</p>
+          </details>
+          <details class="faq">
+            <summary>Where do I find the transcript?</summary>
+            <ul class="list plain">
+              <li><strong>Any platform:</strong> open the call in your call log, copy the transcript and paste it here.</li>
+              <li><strong>Retell:</strong> save a call from the API or the call_analyzed webhook as a .json file.</li>
+              <li><strong>Vapi:</strong> save a call from the API or the end-of-call-report webhook as a .json file. A list of calls works too.</li>
+              <li><strong>GoHighLevel:</strong> copy the Voice AI call transcript, or save the call’s webhook data as a .json file.</li>
+            </ul>
+          </details>
+          <details class="faq">
+            <summary>Does a passed check mean my calls are legal?</summary>
+            <p>No. The check covers key rules a transcript can show. It doesn’t check permission to call (consent), do-not-call lists, reassigned numbers or state registration. It can also miss problems, such as a stop request said in unusual words. It’s an automated check, not legal advice.</p>
+          </details>
+          <details class="faq">
+            <summary>Is the PDF report evidence?</summary>
+            <p>No. It’s a report on the file you chose, and it can’t show that the file is the platform’s original or unchanged. Signed records taken straight from the platform are what Jurnoy’s paid plans are for. They aren’t available yet; you can ask for early access.</p>
+          </details>
+          <details class="faq">
+            <summary>Does it use AI?</summary>
+            <p>No. It uses fixed rules, so the same file and settings always give the same result. Each finding names the federal or state rule behind it. <a href="how-it-works.html">See the rules</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>What about AI texts and chat?</summary>
+            <p>We’re starting with phone calls. Tell us through the early-access form if you need texts or chat checked too.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <section id="speakers" hidden>
+      <h1>Which speaker is the AI agent?</h1>
+      <p class="lead">The transcript uses names, so we need to know which one is your agent.</p>
+      <div id="speaker-list" class="choices"></div>
+      <button id="speaker-back" type="button" class="linkish">← Back</button>
+    </section>
+
+    <section id="results" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span><strong>Jurnoy</strong><small>Evidence for every AI call</small></span></a>
+        <p>Jurnoy provides records and automated checks, not legal advice.</p>
+      </div>
+      <nav class="foot-col" aria-label="Product">
+        <strong>Product</strong>
+        <a href="./#check">Free call check</a>
+        <a href="how-it-works.html">The rules we check</a>
+        <a href="./#pricing">Pricing</a>
+        <a class="linkish" href="early-access.html?from=footer">Get early access</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <strong>Legal</strong>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p class="foot-base">© 2026 Jurnoy · Not affiliated with Vapi, Retell or GoHighLevel. Example calls on this site are fictional.</p>
+  </footer>
+</body>
+</html>

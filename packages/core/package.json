@@ -1,0 +1,12 @@
+{
+  "name": "@cr/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "libphonenumber-js": "^1.13.19"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com; base-uri 'none'; form-action 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types jurnoy-gtm goog#html">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0f1e38">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/js/page.js"></script>
+  <title>How the AI Call Check works | Jurnoy</title>
+  <meta name="description" content="The US rules behind each check, what the report shows, and what the check can’t tell you.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32"><span><strong>Jurnoy</strong><small>Evidence for every AI call</small></span></a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="./#how">How it works</a>
+        <a class="nav-link" href="./#pricing">Pricing</a>
+        <a class="nav-link" href="./#faq">FAQ</a>
+        <a class="nav-cta" href="early-access.html?from=how-it-works">Get early access</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="prose">
+    <h1>How the check works</h1>
+    <p class="lead">The check reads the transcript in your browser and compares it with US rules for AI phone calls. It uses fixed rules, not AI, so the same file and settings always give the same result.</p>
+
+    <h2>What it covers</h2>
+    <table class="rules">
+      <thead><tr><th>Area</th><th>What we look at</th><th>Rules behind it</th></tr></thead>
+      <tbody>
+        <tr><td>Disclosures</td><td>Whether the agent says it’s an AI, names the business, says the call is recorded, says how to stop the calls and gives a callback number.</td><td>47 CFR 64.1200(b); FCC 24-17; state AI-disclosure laws (e.g. Maine, California); all-party recording laws (e.g. California, Florida)</td></tr>
+        <tr><td>Stop requests</td><td>Whether a request to stop is confirmed and the call ends, without more selling, and whether the number is called again.</td><td>47 CFR 64.1200(a)(10) and (d)</td></tr>
+        <tr><td>Calling times</td><td>The local time at the number called, under federal and state calling-hour rules, Sunday and holiday rules, and state daily call limits.</td><td>47 CFR 64.1200(c)(1) and state laws, each named on the report</td></tr>
+        <tr><td>Honest answers</td><td>Whether the agent answers truthfully when asked if it’s a person.</td><td>Utah Artificial Intelligence Policy Act; Maine 10 M.R.S. §1500-DD</td></tr>
+        <tr><td>Permission to call</td><td>A transcript can’t show consent. You can add where the person agreed; the report marks it “stated by you”.</td><td>47 CFR 64.1200(a)(2)–(3)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What the check can’t tell you</h2>
+    <ul class="list plain">
+      <li><strong>Whether the file is genuine.</strong> The check sees only the file you give it. The report can’t show that it’s the platform’s original record or that nobody changed it.</li>
+      <li><strong>Whether the call was lawful.</strong> These are automated checks of some rules, not legal advice. Not covered: permission to call (consent), the National Do Not Call Registry, state do-not-call lists, reassigned numbers and state registration.</li>
+      <li><strong>Unusual wording.</strong> Rules can miss something said in unusual words, and they are only as accurate as the transcript.</li>
+      <li><strong>Where the person lives.</strong> The state comes from the area code. People keep their numbers when they move.</li>
+    </ul>
+
+    <h2>The report</h2>
+    <p>The one-page PDF shows the score, every check with the rule behind it, the top fixes and the file’s SHA-256 fingerprint. Run the same file with the same settings and checker version, and you get the same fingerprint and results.</p>
+
+    <h2>Free check or Jurnoy?</h2>
+    <p>The free check reads one file you choose. Jurnoy, now taking early-access requests, will connect to your calling platform, check every call as it ends and seal it as a signed, tamper-evident record. <a href="early-access.html?from=how-it-works">Get early access</a>.</p>
+    <p class="small">Rules as of 25 December 2026. Laws change; we aim to update the checks when they do.</p>
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span><strong>Jurnoy</strong><small>Evidence for every AI call</small></span></a>
+        <p>Jurnoy provides records and automated checks, not legal advice.</p>
+      </div>
+      <nav class="foot-col" aria-label="Product">
+        <strong>Product</strong>
+        <a href="./#check">Free call check</a>
+        <a href="how-it-works.html">The rules we check</a>
+        <a href="./#pricing">Pricing</a>
+        <a class="linkish" href="early-access.html?from=footer">Get early access</a>
+      </nav>
+      <nav class="foot-col" aria-label="Legal">
+        <strong>Legal</strong>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+    <p class="foot-base">© 2026 Jurnoy · Not affiliated with Vapi, Retell or GoHighLevel. Example calls on this site are fictional.</p>
+  </footer>
+</body>
+</html>

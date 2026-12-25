@@ -1,0 +1,11 @@
+{
+  "name": "@cr/platforms",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./parse": "./src/parse.ts"
+  },
+  "dependencies": {
+    "@cr/core": "*"
+  }
+}

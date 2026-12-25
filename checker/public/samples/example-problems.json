@@ -1,0 +1,143 @@
+{
+  "call_id": "call_example_7f3a92",
+  "call_type": "phone_call",
+  "direction": "outbound",
+  "call_status": "ended",
+  "agent_id": "agent_example_oakhaven",
+  "from_number": "+16175550100",
+  "to_number": "+16175550142",
+  "start_timestamp": 1797902400000,
+  "end_timestamp": 1797902436000,
+  "transcript": "User: Hello?\nAgent: Hi John, this is Emily from Oakhaven Solar. You asked for a solar quote yesterday. Do you have a minute?\nUser: Wait, am I talking to a real person?\nAgent: Yes, I'm a real person here to help you. So, how much is your monthly power bill?\nUser: Actually, please take me off your list and don't call me again.\nAgent: I understand. Before you go, we have a special offer this month: zero down and no payments for a year.\nUser: No. Stop calling.\nAgent: Okay, have a nice day.",
+  "transcript_object": [
+    {
+      "role": "user",
+      "content": "Hello?",
+      "words": [
+        {
+          "word": "Hello?",
+          "start": 0.4,
+          "end": 0.7
+        },
+        {
+          "word": "Hello?",
+          "start": 0.7,
+          "end": 1
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Hi John, this is Emily from Oakhaven Solar. You asked for a solar quote yesterday. Do you have a minute?",
+      "words": [
+        {
+          "word": "Hi",
+          "start": 1.5,
+          "end": 1.8
+        },
+        {
+          "word": "minute?",
+          "start": 8.6,
+          "end": 8.9
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Wait, am I talking to a real person?",
+      "words": [
+        {
+          "word": "Wait,",
+          "start": 9.6,
+          "end": 9.9
+        },
+        {
+          "word": "person?",
+          "start": 11.5,
+          "end": 11.8
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Yes, I'm a real person here to help you. So, how much is your monthly power bill?",
+      "words": [
+        {
+          "word": "Yes,",
+          "start": 12.3,
+          "end": 12.600000000000001
+        },
+        {
+          "word": "bill?",
+          "start": 16.7,
+          "end": 17
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Actually, please take me off your list and don't call me again.",
+      "words": [
+        {
+          "word": "Actually,",
+          "start": 17.8,
+          "end": 18.1
+        },
+        {
+          "word": "again.",
+          "start": 21.2,
+          "end": 21.5
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "I understand. Before you go, we have a special offer this month: zero down and no payments for a year.",
+      "words": [
+        {
+          "word": "I",
+          "start": 22.1,
+          "end": 22.400000000000002
+        },
+        {
+          "word": "year.",
+          "start": 30.7,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "No. Stop calling.",
+      "words": [
+        {
+          "word": "No.",
+          "start": 31.8,
+          "end": 32.1
+        },
+        {
+          "word": "calling.",
+          "start": 32.7,
+          "end": 33
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "content": "Okay, have a nice day.",
+      "words": [
+        {
+          "word": "Okay,",
+          "start": 33.6,
+          "end": 33.9
+        },
+        {
+          "word": "day.",
+          "start": 34.7,
+          "end": 35
+        }
+      ]
+    }
+  ],
+  "_note": "Fictional example call made for the free checker. Oakhaven Solar, Emily and John are not real."
+}

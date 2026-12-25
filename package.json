@@ -1,0 +1,25 @@
+{
+  "name": "jurnoy-checker",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "checker"
+  ],
+  "scripts": {
+    "build": "node checker/build.mjs",
+    "start": "node checker/build.mjs && node checker/serve.mjs",
+    "test": "vitest run",
+    "test:browser": "node checker/test/browser.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
