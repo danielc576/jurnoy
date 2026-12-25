@@ -102,9 +102,9 @@ export function startAnalytics(): void {
 
 /**
  * Cuts the page off from everything but this site, for the rest of the visit. Called before a visitor's own file is read
- * and when the paste box opens. If analytics is on, it first lets one "file_open" event go out (up to 1.5 seconds).
+ * when the visitor reaches for a file, when the paste box opens and when they type into the results' details. If analytics is on, it first lets one "file_open" event go out (up to 1.5 seconds).
  */
-export function lockToSite(source: 'file' | 'paste'): Promise<void> {
+export function lockToSite(source: 'file' | 'paste' | 'details'): Promise<void> {
   if (locked) return locked;
   locked = new Promise<void>((resolve) => {
     let done = false;

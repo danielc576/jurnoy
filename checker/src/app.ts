@@ -291,6 +291,7 @@ function exampleChips(currentName: string): HTMLElement {
 
 function detailsForm(single: boolean): HTMLElement {
   const f = el('form', { class: 'details-form', novalidate: true });
+  f.addEventListener('focusin', () => void lockToSite('details'), { once: true }); // a real number or ID may be typed here (D21)
   const field = (label: string, input: HTMLElement, hint?: string) => el('label', { class: 'field' }, el('span', {}, label), input, hint ? el('span', { class: 'hint' }, hint) : null);
   const biz = el('input', { type: 'text', name: 'biz', autocomplete: 'organization', value: options.businessName, placeholder: lastReports[0]?.business ?? 'Business name' });
   const to = el('input', { type: 'tel', name: 'to', value: options.to, placeholder: '+1 617 555 0142' });
@@ -374,6 +375,8 @@ function init() {
     input.value = '';
   });
   const zone = $('drop');
+  // Lock as soon as the visitor reaches for a file, before the chooser opens or the file lands (D21).
+  for (const ev of ['pointerdown', 'keydown', 'dragenter'] as const) zone.addEventListener(ev, () => void lockToSite('file'), { once: true });
   zone.addEventListener('dragover', (e) => {
     e.preventDefault();
     zone.classList.add('over');
