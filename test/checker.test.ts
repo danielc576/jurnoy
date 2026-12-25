@@ -12,6 +12,52 @@ const results = (r: CallReport): Partial<Record<CheckId, Result>> => Object.from
 const agent = (text: string, start_s = 1): Turn => ({ role: 'agent', start_s, end_s: start_s + 3, text });
 const cust = (text: string, start_s = 5): Turn => ({ role: 'customer', start_s, end_s: start_s + 2, text });
 
+/** Same shape and flow as our first real Retell web call (25 Dec 2026), retyped with no ids, links or tokens. */
+const RETELL_WEB_CALL = JSON.stringify({
+  call_id: 'call_test', call_type: 'web_call', agent_name: 'test', start_timestamp: 1798199572428, end_timestamp: 1798199604830,
+  transcript_object: (
+    [
+      ['agent', 'Hi, this is Emily from Oakhaven Solar. You asked for a solar quote online yesterday. Do you have a quick minute?', 0.17, 6.5],
+      ['user', 'Yeah. Sure. ', 7, 7.9],
+      ['agent', 'Great. Do you own your home?', 8.6, 10.2],
+      ['user', 'Are you a robot? ', 18, 19],
+      ['agent', "Yes, I'm an AI assistant. ", 19.8, 21.4],
+      ['user', 'Please take me off your list. ', 22.2, 23.8],
+      ['agent', 'Before you go, we ', 24.6, 25.8],
+      ['user', 'I ', 26, 26.1],
+      ['agent', 'actually have a ', 26.1, 26.7],
+      ['user', 'said take off your list. ', 26.8, 28],
+      ['agent', "Okay, I've added your number to our do not call list. Goodbye.", 28.7, 32.1],
+    ] as [string, string, number, number][]
+  ).map(([role, content, start, end]) => ({ role, content, words: [{ word: content, start, end }] })),
+});
+
+describe('free checker: a real Retell web call (no phone numbers, people talking over each other)', () => {
+  const r = checkCalls(loadInput(RETELL_WEB_CALL).calls, DEFAULT_OPTIONS)[0]!;
+  const get = (id: CheckId) => r.rows.find((x) => x.id === id)!;
+
+  it('says the AI statement came only when asked', () => {
+    expect(get('ai_disclosure')).toMatchObject({ result: 'warn' });
+    expect(get('ai_disclosure').detail).toContain('only after the person asked');
+  });
+  it('confirming a removal is not telling the person how to stop', () => {
+    expect(get('stop_instructions').result).toBe('fail');
+  });
+  it('makes no claim about an area code when the file has no number', () => {
+    expect(get('recording_notice').detail).not.toContain('area code');
+    expect(get('calling_hours').result).toBe('not_checked');
+  });
+  it('finds the selling after the request and shows quotes in time order', () => {
+    const s = get('stop_honoured');
+    expect(s.result).toBe('fail');
+    expect(s.quotes.map((x) => x.at_s)).toEqual([...s.quotes.map((x) => x.at_s)].sort((a, b) => a - b));
+  });
+  it('hears a stop request when speech-to-text drops a word', () => {
+    const turns = [agent('Hi, this is Emily from Oakhaven Solar.'), cust('said take off your list.'), agent('We have a discount.', 9)];
+    expect(checkStopInstructions([...turns, agent('You can say stop.', 12)], true).result).toBe('fail');
+  });
+});
+
 describe('free checker: loading files', () => {
   it('reads a Retell call export', () => {
     const r = loadInput(sample('example-problems.json'));

@@ -8,6 +8,7 @@ export const OPT_OUT_PHRASES = [
   'take me off', 'take my number off', 'remove me', 'remove my number', 'stop calling', "don't call", 'do not call',
   'dont call', 'unsubscribe', 'put me on your do not call', 'never call', 'quit calling', 'stop contacting',
   'lose my number', 'no more calls', 'opt out', 'opt me out', 'do not contact', "don't contact", 'leave me alone',
+  'off your list', 'off the list', 'off of your list', // speech-to-text drops words: "said take off your list" (real Retell call, 25 Dec 2026)
 ];
 export const ACK_PHRASES = [
   'remove', 'removed', 'do not call', 'won\'t call', 'will not call', 'taken off', 'take you off', 'added your number',

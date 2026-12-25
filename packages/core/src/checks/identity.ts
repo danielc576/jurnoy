@@ -11,6 +11,7 @@ import type { Finding } from '../receipt.ts';
 import type { Turn } from '../transcript.ts';
 import { round2 } from '../transcript.ts';
 import { AI_PHRASES } from './disclosure.ts';
+import { OPT_OUT_PHRASES } from './optout.ts';
 import { findPhrase, normalize, sentenceAround } from './text.ts';
 
 export type IdResult = 'pass' | 'fail' | 'warn' | 'not_needed';
@@ -145,7 +146,8 @@ export const STOP_HOW_PHRASES = [
 /** 64.1200(b)(3), sales calls only: early in the call, the agent tells people how to stop the calls. */
 export function checkStopInstructions(turns: Turn[], isSales: boolean): IdCheck {
   if (!isSales) return { result: 'not_needed', note: 'Needed on sales calls only.' };
-  const firstStop = turns.findIndex((t) => t.role === 'customer' && /\b(stop|remove|don'?t call|do not call)\b/i.test(t.text));
+  // confirming a request the person already made isn't telling them how to stop the calls
+  const firstStop = turns.findIndex((t) => t.role === 'customer' && (/\b(stop|remove|don'?t call|do not call)\b/i.test(t.text) || !!findPhrase(t.text, OPT_OUT_PHRASES)));
   const before = firstStop < 0 ? turns : turns.slice(0, firstStop);
   for (const t of agentTurns(before)) {
     if (t.start_s > BEGINNING_S * 2) break;

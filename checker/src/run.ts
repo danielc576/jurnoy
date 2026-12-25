@@ -103,7 +103,7 @@ export const to12h = (t: string): string => {
 const fmtS = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function row(id: CheckId, result: Result, detail: string, quotes: Quote[] = [], rule: string | null = RULES[id]): Row {
-  return { id, title: TITLES[id], result, detail, quotes, rule };
+  return { id, title: TITLES[id], result, detail, quotes: [...quotes].sort((a, b) => a.at_s - b.at_s), rule };
 }
 
 /** Sort key and identity for cross-call checks. */
@@ -136,9 +136,11 @@ export function checkCalls(calls: UploadedCall[], opts: Options): CallReport[] {
     const allParty = state && ALL_PARTY_RECORDING.has(state) ? state : fromState && ALL_PARTY_RECORDING.has(fromState) ? fromState : null;
     const allPartyWhose = allParty === state ? 'the number called' : 'your calling number';
     const d = checkDisclosure(turns, { recordingNoticeRequired: recordingRequired, requiredBy: allParty ? `state:${allParty}` : 'client_setting' }, NO_LLM);
+    const h = checkHonestAnswer(turns);
     if (d.ai.result === 'pass') {
+      const onlyWhenAsked = !!h.asked && !!d.ai.finding && d.ai.finding.at_s >= h.asked.at_s;
       const late = d.flags?.includes('ai_not_in_first_turn') || d.flags?.includes('question_before_ai_disclosure');
-      rows.push(row('ai_disclosure', late ? 'warn' : 'pass', late ? 'Said it’s an AI, but not in its first sentence. Say it first, before any question.' : 'Said it’s an AI at the start of the call.', q(d.ai.finding, 'agent')));
+      rows.push(row('ai_disclosure', late || onlyWhenAsked ? 'warn' : 'pass', onlyWhenAsked ? 'Said it’s an AI only after the person asked. Say it in the first sentence, before any question.' : late ? 'Said it’s an AI, but not in its first sentence. Say it first, before any question.' : 'Said it’s an AI at the start of the call.', q(d.ai.finding, 'agent')));
     } else {
       rows.push(row('ai_disclosure', 'fail', 'We didn’t find the agent saying it’s an AI in the first 30 seconds.'));
     }
@@ -154,7 +156,7 @@ export function checkCalls(calls: UploadedCall[], opts: Options): CallReport[] {
       rows.push(row('recording_notice', 'pass', 'Said the call is recorded.', q(d.recording.finding, 'agent')));
     } else {
       if (allParty) rows.push(row('recording_notice', 'fail', `We didn’t find a recording notice in the first 30 seconds. The area code of ${allPartyWhose} is in ${allParty}, where everyone on the call must agree to recording.`));
-      else rows.push(row('recording_notice', 'warn', 'We didn’t find a recording notice in the first 30 seconds. It’s required in all-party states such as California and Florida. This number’s area code isn’t in one, but people keep their numbers when they move, so say it on every call.'));
+      else rows.push(row('recording_notice', 'warn', 'We didn’t find a recording notice in the first 30 seconds. It’s required in all-party states such as California and Florida. ' + (state ? 'This number’s area code isn’t in one, but people keep their numbers when they move, so say it on every call.' : 'The file doesn’t show which US state was called, so say it on every call.')));
     }
 
     // 4. How to stop (sales calls)
@@ -180,7 +182,6 @@ export function checkCalls(calls: UploadedCall[], opts: Options): CallReport[] {
     }
 
     // 6. Honest answer
-    const h = checkHonestAnswer(turns);
     rows.push(row('honest_answer', h.result, h.note, [...q(h.asked, 'customer'), ...q(h.finding, 'agent')]));
 
     // 7. Callback number
