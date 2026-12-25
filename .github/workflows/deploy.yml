@@ -32,7 +32,7 @@ jobs:
           if [ -z "$FORM_ACCESS_KEY" ]; then echo "::warning::FORM_ACCESS_KEY secret is not set: the early-access form will send nothing."; fi
           node checker/build.mjs
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: checker/dist
 
